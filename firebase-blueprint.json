@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "admin"] }
+      }
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Architectural project details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "currentPhaseId": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "Phase": {
+      "title": "Project Phase",
+      "description": "A specific stage in the project lifecycle",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"] },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "order", "status"]
+    },
+    "Attachment": {
+      "title": "Attachment",
+      "description": "A file or document associated with a project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "type": { "type": "string", "enum": ["plan", "image", "technical", "materials", "editable", "section"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "url", "type"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment installment information",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "paid", "overdue"] },
+        "paidAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "amount", "dueDate", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public user profiles"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Core project data"
+    },
+    "/projects/{projectId}/phases/{phaseId}": {
+      "schema": "Phase",
+      "description": "Project timeline phases"
+    },
+    "/projects/{projectId}/attachments/{attachmentId}": {
+      "schema": "Attachment",
+      "description": "Project files and assets"
+    },
+    "/projects/{projectId}/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment installments"
+    },
+    "/projects/{projectId}/members/{userId}": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string", "enum": ["owner", "viewer"] }
+        }
+      },
+      "description": "Mapping of users to projects"
+    }
+  }
+}
